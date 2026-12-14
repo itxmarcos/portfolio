@@ -1,0 +1,120 @@
+.contact {
+  padding: 80px 0;
+}
+
+/* Gradient-filled heading: the text acts as a mask over the background. */
+.section-title--gradient {
+  width: fit-content;
+  margin-inline: auto;
+  margin-bottom: 50px;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: transparent;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.contact__form {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 50px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-4);
+}
+
+.contact__form::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--brand-gradient);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  transition:
+    border-color var(--fast),
+    box-shadow var(--fast);
+}
+
+.field::placeholder {
+  color: var(--ink-3);
+}
+
+.field:focus {
+  border-color: var(--brand);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+textarea.field {
+  min-height: 168px;
+  resize: vertical;
+}
+
+.contact__submit {
+  width: 100%;
+  padding: 18px 24px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--on-brand);
+  background: var(--brand-gradient);
+  border: 0;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  transition:
+    transform var(--fast),
+    box-shadow var(--fast);
+}
+
+.contact__submit:hover {
+  box-shadow: var(--shadow-3);
+  transform: translateY(-2px);
+}
+
+.contact__direct {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.contact__direct + .contact__direct {
+  margin-top: 4px;
+}
+
+.contact__direct a {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.contact__direct a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 56px 0;
+  }
+
+  .contact__form {
+    padding: 32px 22px;
+  }
+}

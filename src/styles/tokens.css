@@ -1,0 +1,87 @@
+/*
+ * Design tokens. Components only ever read these variables, so the dark
+ * theme is nothing more than a second set of values under [data-theme].
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --page: #f4f6f9;
+  --page-alt: #edf1f6;
+  --sunken: #e5ebf2;
+  --card: #ffffff;
+  --panel: #f8fafd;
+  --nav-bg: rgb(255 255 255 / 0.9);
+  --wash: linear-gradient(180deg, #f9fbfe, #edf2f8);
+
+  /* Text */
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+
+  /* Lines */
+  --line: #d7e0ea;
+  --line-strong: #c3cfdd;
+
+  /* Brand */
+  --brand: #1e3a5f;
+  --brand-strong: #102b4c;
+  --accent: #3f6f9f;
+  --on-brand: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #1e3a5f, #3f6f9f);
+
+  /* Illustrations keep a dark backdrop in both themes */
+  --art-bg: #0b1220;
+
+  /* Depth */
+  --shadow-1: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-2: 0 6px 16px rgb(15 23 42 / 0.08);
+  --shadow-3: 0 12px 28px rgb(15 23 42 / 0.12);
+  --shadow-4: 0 20px 40px rgb(15 23 42 / 0.14);
+  --focus-ring: rgb(30 58 95 / 0.35);
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --fast: 0.15s ease;
+  --normal: 0.25s ease;
+
+  --topbar-height: 72px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page: #0f1724;
+  --page-alt: #141f31;
+  --sunken: #1d2a3f;
+  --card: #162236;
+  --panel: #1f2d43;
+  --nav-bg: rgb(22 34 54 / 0.9);
+  --wash: linear-gradient(180deg, #122038, #16273f);
+
+  --ink: #e9eef7;
+  --ink-2: #c2cfdf;
+  --ink-3: #9badc3;
+
+  --line: #2a3c57;
+  --line-strong: #40577b;
+
+  --brand: #9bbce2;
+  --brand-strong: #b8d3f1;
+  --accent: #86a9d0;
+  --on-brand: #0f1b2d;
+  --brand-gradient: linear-gradient(135deg, #9bbce2, #7395bd);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 6px 16px rgb(0 0 0 / 0.35);
+  --shadow-3: 0 12px 28px rgb(0 0 0 / 0.42);
+  --shadow-4: 0 20px 40px rgb(0 0 0 / 0.5);
+  --focus-ring: rgb(155 188 226 / 0.45);
+}

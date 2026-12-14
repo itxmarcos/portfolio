@@ -1,0 +1,91 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--topbar-height);
+  padding: 0 32px;
+  background: var(--nav-bg);
+  box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.topbar__name {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--brand);
+  transition: color var(--fast);
+}
+
+.topbar__name:hover {
+  color: var(--brand-strong);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--ink-2);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition:
+    color var(--normal),
+    border-color var(--normal),
+    transform var(--normal),
+    box-shadow var(--normal);
+}
+
+.icon-btn:hover {
+  color: var(--brand);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
+}
+
+.icon-btn--toggle {
+  background: var(--sunken);
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .topbar__name {
+    font-size: 1.15rem;
+  }
+
+  .topbar__actions {
+    gap: 8px;
+  }
+}
+
+/* On narrow phones the phone link stays in the contact section only. */
+@media (max-width: 480px) {
+  .icon-btn--wide-only {
+    display: none;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
