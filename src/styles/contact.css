@@ -2,61 +2,52 @@
   padding: 80px 0;
 }
 
-/* Gradient-filled heading: the text acts as a mask over the background. */
-.section-title--gradient {
-  width: fit-content;
-  margin-inline: auto;
-  margin-bottom: 50px;
-  font-size: clamp(2rem, 4vw, 2.5rem);
-  color: transparent;
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
 .contact__form {
-  position: relative;
   max-width: 700px;
   margin: 0 auto;
-  padding: 50px;
-  overflow: hidden;
+  padding: 44px 50px 50px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
-  box-shadow: var(--shadow-4);
+  box-shadow: var(--shadow-3);
 }
 
-.contact__form::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  background: var(--brand-gradient);
+/* What pressing the button will do, said before the fields. */
+.contact__how {
+  margin-bottom: 28px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.field-row {
+  margin-bottom: 20px;
+}
+
+/* A label that stays: a placeholder vanishes with the first keystroke. */
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
 .field {
   display: block;
   width: 100%;
-  margin-bottom: 24px;
-  padding: 16px 20px;
+  padding: 14px 16px;
   font: inherit;
   color: var(--ink);
   background: var(--page);
-  border: 2px solid var(--line);
+  border: 2px solid var(--field-line);
   border-radius: var(--r-lg);
-  transition:
-    border-color var(--fast),
-    box-shadow var(--fast);
-}
-
-.field::placeholder {
-  color: var(--ink-3);
 }
 
 .field:focus {
   border-color: var(--brand);
   outline: none;
-  box-shadow: 0 0 0 3px var(--focus-ring);
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
 textarea.field {
@@ -66,30 +57,22 @@ textarea.field {
 
 .contact__submit {
   width: 100%;
-  padding: 18px 24px;
-  font: inherit;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--on-brand);
-  background: var(--brand-gradient);
-  border: 0;
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2);
-  cursor: pointer;
-  transition:
-    transform var(--fast),
-    box-shadow var(--fast);
+  min-height: 52px;
+  margin-top: 8px;
+  font-size: 1rem;
 }
 
-.contact__submit:hover {
-  box-shadow: var(--shadow-3);
-  transform: translateY(-2px);
+/* Empty until the draft has been handed to the mail app. */
+.contact__status:not(:empty) {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
 }
 
 .contact__direct {
-  margin-top: 16px;
+  margin-top: 20px;
   font-size: 0.875rem;
   text-align: center;
   color: var(--ink-2);
@@ -100,13 +83,19 @@ textarea.field {
 }
 
 .contact__direct a {
+  /* Tall enough to tap without changing how the line reads. */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
   font-weight: 600;
   color: var(--brand);
 }
 
-.contact__direct a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .contact__direct a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -115,6 +104,6 @@ textarea.field {
   }
 
   .contact__form {
-    padding: 32px 22px;
+    padding: 28px 22px 32px;
   }
 }

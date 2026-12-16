@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { profile } from '../data/profile'
-import { usePageTitle } from '../hooks/usePageTitle'
+import { usePage } from '../hooks/usePage'
 
 export default function NotFound() {
-  usePageTitle(`Page not found | ${profile.name}`)
+  usePage(`Page not found | ${profile.name}`)
 
   return (
     <div className="not-found">

@@ -4,17 +4,13 @@
   padding: 56px 32px 120px;
 }
 
+/* The way back and the role's status: a plain row, not a card of its own. */
 .detail__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 48px;
-  padding: 24px 32px;
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2);
+  margin-bottom: 40px;
 }
 
 .back-link {
@@ -34,10 +30,12 @@
     transform var(--fast);
 }
 
-.back-link:hover {
-  color: var(--brand);
-  border-color: var(--line-strong);
-  transform: translateX(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover {
+    color: var(--brand);
+    border-color: var(--line-strong);
+    transform: translateX(-2px);
+  }
 }
 
 .back-link--large {
@@ -62,19 +60,29 @@
 
 .detail__title {
   max-width: 900px;
-  margin-bottom: 40px;
   font-size: clamp(2.1rem, 5.2vw, 3.5rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--brand);
+}
+
+/* The role in one paragraph, read before the diagram of it. */
+.detail__summary {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--ink-2);
 }
 
 .meta-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 56px;
+  margin: 40px 0 56px;
 }
 
 .meta {
@@ -100,20 +108,16 @@
   line-height: 1.7;
 }
 
-.detail__art {
-  height: clamp(200px, 32vw, 380px);
-  margin-bottom: 64px;
-  overflow: hidden;
-  background: var(--art-bg);
-  border-radius: var(--r-xl);
-  box-shadow: var(--shadow-4);
-}
-
 .detail__layout {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 80px;
   margin-bottom: 80px;
+}
+
+/* A role with one section has no list of contents beside it. */
+.detail__layout--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ---------- Contents ---------- */
@@ -145,7 +149,7 @@
 
 .toc__box a {
   display: block;
-  padding: 10px 16px;
+  padding: 12px 16px;
   font-size: 0.94rem;
   font-weight: 500;
   line-height: 1.4;
@@ -158,7 +162,17 @@
     border-color var(--fast);
 }
 
-.toc__box a:hover {
+@media (hover: hover) and (pointer: fine) {
+  .toc__box a:hover {
+    color: var(--brand);
+    background: var(--panel);
+  }
+}
+
+/* The section on screen. The bar at the left means "you are here" and
+   nothing else, so hovering does not draw it. */
+.toc__box a[aria-current] {
+  font-weight: 700;
   color: var(--brand);
   background: var(--panel);
   border-left-color: var(--brand);
@@ -170,6 +184,11 @@
   max-width: 800px;
 }
 
+/* Text keeps to a line a reader can follow; a diagram may use the full width. */
+.prose :is(p, li) {
+  max-width: 62ch;
+}
+
 .prose p {
   font-size: 1.0625rem;
   line-height: 1.75;
@@ -178,6 +197,10 @@
 
 .prose section {
   margin-top: 64px;
+}
+
+.prose section:first-child {
+  margin-top: 0;
 }
 
 .prose h2 {
@@ -226,6 +249,140 @@
   margin-top: 56px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
+}
+
+/* ---------- Pictures ---------- */
+
+/* One row of equal height: a picture twice as wide for its height takes twice
+   the width. The share comes from the picture's own shape (--ratio). */
+.pictures {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.pictures figure {
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+}
+
+/* One page on its own would fill the column and push the text a screen down:
+   it keeps the width it has in a row of three, with its caption beside it. */
+.pictures--pages figure:only-child {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.pictures--pages figure:only-child figcaption {
+  margin-top: 0;
+}
+
+.pictures a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--fast),
+    box-shadow var(--fast);
+}
+
+.pictures img {
+  width: 100%;
+  height: auto;
+}
+
+.pictures figcaption {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--ink-3);
+}
+
+.pictures figcaption strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- Related reading ---------- */
+
+.bookmarks {
+  margin-top: 36px;
+}
+
+.prose .bookmarks h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.prose .bookmarks ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .bookmarks li {
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.bookmark {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--fast),
+    box-shadow var(--fast);
+}
+
+.bookmark__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: var(--brand);
+}
+
+.bookmark__note {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.bookmark__site {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pictures a:hover,
+  .bookmark:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-2);
+  }
+
+  .bookmark:hover .bookmark__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 /* ---------- Closing card ---------- */
@@ -282,16 +439,19 @@
   }
 
   .detail__bar {
-    margin-bottom: 32px;
-    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+
+  .detail__summary {
+    font-size: 1.1rem;
+  }
+
+  .meta-grid {
+    margin: 32px 0 40px;
   }
 
   .back-link {
     padding: 10px 14px;
-  }
-
-  .detail__art {
-    margin-bottom: 40px;
   }
 
   .prose section {
@@ -300,6 +460,32 @@
 
   .detail__footer {
     padding: 28px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pictures {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .pictures figure {
+    flex: none;
+    width: 100%;
+  }
+
+  /* A page of text beside its caption: at this size it only has to be
+     recognised, and it opens larger with a tap. */
+  .pictures--pages figure,
+  .pictures--pages figure:only-child {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .pictures--pages figcaption {
+    margin-top: 0;
   }
 }
 

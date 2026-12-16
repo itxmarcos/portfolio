@@ -1,0 +1,193 @@
+/*
+ * Pictures: the plates that hold a system diagram or a title block, and the
+ * real logos of the tools the text names.
+ */
+
+/* ---------- Plates ---------- */
+
+.plate {
+  /* The diagram kit draws from these names; point them at the site's tokens. */
+  --muted: var(--ink-3);
+  --accent-ink: var(--on-brand);
+  --bg: var(--panel);
+  --font-text: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--panel);
+}
+
+/* --p-h is the height the kit gives a plate; a diagram that needs more grows it.
+   The plate holds that height from the first paint, before the kit's own
+   stylesheet arrives, so the page below it never jumps. */
+
+.plate--flagship,
+.plate--card,
+.plate--detail,
+.plate--inline {
+  min-height: var(--p-h);
+}
+
+.plate--flagship {
+  --p-h: clamp(260px, 26vw, 340px);
+  border-bottom: 1px solid var(--line);
+}
+
+.plate--card {
+  --p-h: 220px;
+  border-bottom: 1px solid var(--line);
+}
+
+.plate--detail {
+  --p-h: clamp(300px, 32vw, 420px);
+  margin-bottom: 64px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+}
+
+/* On a phone these two diagrams turn upright and need this much. */
+@media (max-width: 639px) {
+  .plate--flagship,
+  .plate--detail {
+    --p-h: 304px;
+  }
+}
+
+/* A lead diagram that is a single row needs a low plate. The kit works that
+   out for itself once it has drawn (and sets the same 240px); saying so here
+   holds the height from the first paint. On a phone the row turns upright
+   and takes the tall plate above. */
+@media (min-width: 640px) {
+  .plate--detail.plate--row {
+    --p-h: 240px;
+  }
+}
+
+/* A single row of steps needs less room than the kit's default band. */
+.panel.plate.plate--inline:has(> .dg) {
+  --p-h: 176px;
+}
+
+/* On a phone the steps stack, so the row needs more height. */
+@media (max-width: 639px) {
+  .panel.plate.plate--inline:has(> .dg) {
+    --p-h: 236px;
+  }
+}
+
+.plate--inline {
+  margin: 28px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+/* A role with no system to draw gets a title block of the same height instead. */
+
+.plate--title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Once the cards stack there is no row to keep level: the block is as tall
+   as its words. */
+@media (max-width: 900px) {
+  .plate--title {
+    min-height: 0;
+  }
+}
+
+.plate__name {
+  max-width: 18ch;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--brand);
+}
+
+.plate__place {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* The kit draws a logo's black parts in the text colour, so they read on a
+   dark ground. It leaves Jenkins alone, because that drawing also has white
+   parts, and its dark outlines then sink into the dark tile. It gets the same
+   light plate as the logos in the text. */
+[data-theme='dark'] .plate .dg-ic[data-icon$='jenkins'] {
+  background: var(--mark-plate);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--mark-plate);
+}
+
+/* A wide logo (Fireworks) sits in a box as wide as its contents. Safari takes
+   an SVG's default 300px as that width and stretches the node across the
+   diagram. Out of the flow the drawing has no say: the box takes the 2:1 slot
+   the kit gives the logo, in every browser. */
+.plate .dg-ic--wide > :is(svg, img) {
+  position: absolute;
+  inset: 0;
+}
+
+/* The kit's pause button is a 32px disc; this gives it a 44px hit area.
+   The inset is measured from inside the button's 1px border. */
+.plate .loop-pause::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
+/* ---------- Tool logos ---------- */
+
+.mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  padding: 4px;
+  line-height: 0;
+  background: var(--mark-plate);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+
+.mark img {
+  display: block;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag--tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 6px;
+}
+
+.tag--tool .mark {
+  padding: 3px;
+  border: 0;
+  border-radius: var(--r-pill);
+}
+
+@media (max-width: 480px) {
+  .plate--title {
+    padding: 24px;
+  }
+
+  .plate--detail {
+    margin-bottom: 40px;
+  }
+}

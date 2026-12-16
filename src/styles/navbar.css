@@ -15,6 +15,13 @@
 }
 
 .topbar__name {
+  /* A full-height hit area inside the bar. */
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 1.375rem;
   font-weight: 800;
   line-height: 1.4;
@@ -24,12 +31,15 @@
   transition: color var(--fast);
 }
 
-.topbar__name:hover {
-  color: var(--brand-strong);
+@media (hover: hover) and (pointer: fine) {
+  .topbar__name:hover {
+    color: var(--brand-strong);
+  }
 }
 
 .topbar__actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 16px;
 }
@@ -38,8 +48,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   color: var(--ink-2);
   background: var(--panel);
@@ -47,17 +57,19 @@
   border-radius: var(--r-md);
   cursor: pointer;
   transition:
-    color var(--normal),
-    border-color var(--normal),
-    transform var(--normal),
-    box-shadow var(--normal);
+    color var(--fast),
+    border-color var(--fast),
+    transform var(--fast),
+    box-shadow var(--fast);
 }
 
-.icon-btn:hover {
-  color: var(--brand);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-2);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover {
+    color: var(--brand);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
+  }
 }
 
 .icon-btn--toggle {
@@ -84,8 +96,31 @@
     display: none;
   }
 
-  .icon-btn {
-    width: 36px;
-    height: 36px;
+  /* The buttons keep their 44px; the gaps give way instead. */
+  .topbar {
+    gap: 12px;
+  }
+
+  .topbar__actions {
+    gap: 4px;
+  }
+}
+
+/* The name and four buttons need about 383px side by side. Below 390px the
+   email link also stays in the contact section, so the name is never cut. */
+@media (max-width: 389px) {
+  .icon-btn--roomy-only {
+    display: none;
+  }
+}
+
+/* On the narrowest phones the name and the edges give a little too. */
+@media (max-width: 360px) {
+  .topbar {
+    padding: 0 12px;
+  }
+
+  .topbar__name {
+    font-size: 1rem;
   }
 }

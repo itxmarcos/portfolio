@@ -18,11 +18,13 @@
   /* Text */
   --ink: #0f172a;
   --ink-2: #334155;
-  --ink-3: #64748b;
+  --ink-3: #586880;
 
   /* Lines */
   --line: #d7e0ea;
   --line-strong: #c3cfdd;
+  /* The outline of a form field: it has to be seen to be found (3:1 or more). */
+  --field-line: #8494a8;
 
   /* Brand */
   --brand: #1e3a5f;
@@ -31,15 +33,16 @@
   --on-brand: #ffffff;
   --brand-gradient: linear-gradient(135deg, #1e3a5f, #3f6f9f);
 
-  /* Illustrations keep a dark backdrop in both themes */
-  --art-bg: #0b1220;
+  /* The plate behind a tool's logo: light in both themes, because several
+     logos are drawn in dark ink. */
+  --mark-plate: #ffffff;
 
   /* Depth */
   --shadow-1: 0 1px 2px rgb(15 23 42 / 0.06);
   --shadow-2: 0 6px 16px rgb(15 23 42 / 0.08);
   --shadow-3: 0 12px 28px rgb(15 23 42 / 0.12);
   --shadow-4: 0 20px 40px rgb(15 23 42 / 0.14);
-  --focus-ring: rgb(30 58 95 / 0.35);
+  --focus-ring: #1e3a5f;
 
   /* Shape */
   --r-sm: 6px;
@@ -48,9 +51,10 @@
   --r-xl: 20px;
   --r-pill: 999px;
 
-  /* Motion */
-  --fast: 0.15s ease;
-  --normal: 0.25s ease;
+  /* Motion: quick, and it settles instead of drifting to a stop */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --fast: 0.15s var(--ease-out);
+  --normal: 0.2s var(--ease-out);
 
   --topbar-height: 72px;
 }
@@ -72,6 +76,7 @@
 
   --line: #2a3c57;
   --line-strong: #40577b;
+  --field-line: #6b82a3;
 
   --brand: #9bbce2;
   --brand-strong: #b8d3f1;
@@ -79,9 +84,11 @@
   --on-brand: #0f1b2d;
   --brand-gradient: linear-gradient(135deg, #9bbce2, #7395bd);
 
+  --mark-plate: #e9eef7;
+
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-2: 0 6px 16px rgb(0 0 0 / 0.35);
   --shadow-3: 0 12px 28px rgb(0 0 0 / 0.42);
   --shadow-4: 0 20px 40px rgb(0 0 0 / 0.5);
-  --focus-ring: rgb(155 188 226 / 0.45);
+  --focus-ring: #9bbce2;
 }

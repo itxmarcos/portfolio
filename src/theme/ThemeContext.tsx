@@ -14,7 +14,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Components never read the theme to style themselves: they use CSS
   // variables, and this attribute swaps the whole set at once.
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme
+    const root = document.documentElement
+    // Change every colour in the same frame: transitions are off while the
+    // new palette is applied (styles/motion.css) and back on right after.
+    root.dataset.switching = ''
+    root.dataset.theme = theme
+    void getComputedStyle(root).color
+    const frame = requestAnimationFrame(() => {
+      delete root.dataset.switching
+    })
+
+    // The colour a phone browser gives its own bars: the top bar's colour.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#162236' : '#1e3a5f')
+
+    return () => {
+      cancelAnimationFrame(frame)
+      delete root.dataset.switching
+    }
   }, [theme])
 
   const toggleTheme = () => {

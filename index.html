@@ -3,8 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1e3a5f" />
+    <script>
+      // Set the theme before the first paint, so a visitor on a dark system
+      // never sees a light flash. Same rule as src/theme/getInitialTheme.ts.
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('portfolio-theme')
+        } catch (error) {
+          // Storage can be blocked; fall through to the system setting.
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <meta
       name="description"
       content="Machine Learning Engineer with a Master's in Data Science. SLM benchmarking, RAG systems, NLP and computer vision, from research to production."
@@ -17,7 +35,14 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://itxmarcos.github.io/portfolio/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://itxmarcos.github.io/portfolio/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Marcos Caballero, Machine Learning Engineer, above a diagram of SLM Garden: benchmark jobs, Fireworks and LaunchDarkly feeding Kubernetes workers."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://itxmarcos.github.io/portfolio/" />
     <script type="application/ld+json">
       {

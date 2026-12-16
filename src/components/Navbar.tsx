@@ -19,13 +19,14 @@ export default function Navbar() {
           className="icon-btn icon-btn--toggle"
           onClick={toggleTheme}
           aria-label={`Switch to ${nextTheme} theme`}
+          title={`Switch to ${nextTheme} theme`}
         >
           {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
         </button>
-        <a className="icon-btn" href={`mailto:${profile.email}`} aria-label="Send an email">
+        <a className="icon-btn icon-btn--roomy-only" href={`mailto:${profile.email}`} aria-label="Send an email" title="Email">
           <Mail size={20} aria-hidden="true" />
         </a>
-        <a className="icon-btn icon-btn--wide-only" href={profile.phone.href} aria-label="Call by phone">
+        <a className="icon-btn icon-btn--wide-only" href={profile.phone.href} aria-label="Call by phone" title="Phone">
           <Phone size={20} aria-hidden="true" />
         </a>
         <a
@@ -34,6 +35,7 @@ export default function Navbar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn profile"
+          title="LinkedIn"
         >
           <LinkedInIcon />
         </a>
@@ -43,6 +45,7 @@ export default function Navbar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub profile"
+          title="GitHub"
         >
           <GitHubIcon />
         </a>

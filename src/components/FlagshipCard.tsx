@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
-import { profile, type Experience } from '../data/profile'
-import Art from './Art'
+import type { Experience } from '../data/profile'
+import { rolePath } from '../routes'
+import Diagram from './Diagram'
+import { Tag } from './ToolMark'
 
 export default function FlagshipCard({ experience }: { experience: Experience }) {
-  const detailPath = `/${experience.slug}`
-
   return (
     <article className="flagship">
-      <Link to={detailPath} className="flagship__media" aria-label={`Read more about ${experience.title}`}>
-        <Art variant={experience.art} />
-      </Link>
+      {experience.visuals?.card && (
+        <Diagram id={experience.visuals.card} motion="lead" className="plate--flagship" />
+      )}
       <div className="flagship__body">
         <div className="flagship__text">
           <p className="kicker">
@@ -19,9 +19,7 @@ export default function FlagshipCard({ experience }: { experience: Experience })
           <p className="flagship__summary">{experience.summary}</p>
           <ul className="tags">
             {experience.tags.map((tag) => (
-              <li key={tag} className="tag">
-                {tag}
-              </li>
+              <Tag key={tag} label={tag} />
             ))}
           </ul>
         </div>
@@ -38,15 +36,11 @@ export default function FlagshipCard({ experience }: { experience: Experience })
         )}
 
         <div className="flagship__links">
-          <Link className="btn btn--primary btn--sm" to={detailPath}>
-            Read the details
+          {/* Looks like the one on the other cards, but here it is the link itself:
+              this card also holds the button that pauses the drawing. */}
+          <Link className="text-link text-link--slide" to={rolePath(experience.slug)}>
+            Read More<span className="sr-only"> about {experience.title}</span> <span aria-hidden="true">→</span>
           </Link>
-          <a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn →
-          </a>
-          <a className="text-link" href="#contact">
-            Get in touch →
-          </a>
         </div>
       </div>
     </article>

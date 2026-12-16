@@ -1,0 +1,92 @@
+/*
+ * Motion. Three rules hold across the site:
+ *
+ *  - A control answers a press at once: it shrinks a little under the finger.
+ *  - Hover effects exist only where a pointer can hover. Each stylesheet
+ *    wraps its own in "@media (hover: hover) and (pointer: fine)", so a tap
+ *    on a phone never leaves a card stuck in its lifted state.
+ *  - With reduced motion, things still change colour or fade, because that
+ *    says what happened, but nothing moves.
+ *
+ * This file is imported last, so its rules win over a stylesheet's own.
+ */
+
+/* ---------- Scrolling ---------- */
+
+/* There is no "scroll-behavior: smooth" here on purpose. A link to a section
+   of the same page glides when it is clicked with a pointer, and the script
+   that handles navigation (ScrollManager in src/App.tsx) switches that on for
+   the click alone. Left on for the whole page it would also slow down Tab,
+   and the browser's own return to a scroll position on Back. */
+
+/* ---------- Press ---------- */
+
+:is(.btn, .icon-btn, .tab, .back-link):active {
+  transform: scale(0.97);
+}
+
+/* A whole card is one link: it gives a little less, being so much larger. */
+.work-card:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Tabs ---------- */
+
+/* While the tabs are driven from the keyboard the selection moves at once,
+   like the panel below it. */
+.tablist:has(.tab:focus-visible) .tab {
+  transition: transform var(--fast);
+}
+
+/* ---------- Tab panels ---------- */
+
+/* A panel chosen with the pointer fades in from just below. One chosen with
+   the arrow keys appears at once: the keys are for moving fast. */
+.panel-grid[data-swap='pointer'] {
+  transition:
+    opacity 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Theme change ---------- */
+
+/* The whole palette changes in one frame. Without this, text would fade
+   while the surfaces behind it had already changed, and for a moment be
+   unreadable. The attribute is set by ThemeContext for that frame only. */
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  transition: none !important;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .icon-btn, .tab, .back-link):is(:hover, :active),
+  .work-card:is(:hover, :active) {
+    transform: none;
+  }
+
+  /* A press still has to show: it dims instead of shrinking. */
+  :is(.btn, .icon-btn, .tab, .back-link, .work-card):active {
+    opacity: 0.8;
+  }
+
+  .text-link--slide::after {
+    transition: none;
+  }
+
+  .panel-grid[data-swap='pointer'] {
+    transition: opacity 0.18s ease;
+
+    @starting-style {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}
