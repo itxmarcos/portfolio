@@ -31,7 +31,7 @@ function focusQuietly(element: HTMLElement | null | undefined) {
  *    (a link such as "/#contact" should not animate across the whole home
  *    page), and move focus there, so a screen reader reads the new page and
  *    the next Tab starts from it.
- *  - A link within the page (the name in the top bar, "View Experience"):
+ *  - A link within the page (the name in the top bar, a contents entry):
  *    glide to its target or to the top when it is clicked with a pointer.
  *    From the keyboard, or with reduced motion, the page jumps.
  *  - Back and Forward: the browser restores the scroll position itself, at

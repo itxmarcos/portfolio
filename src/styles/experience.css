@@ -308,6 +308,20 @@
   border-radius: 50%;
 }
 
+/* A line that names a course links to its page. */
+.extra-card li a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .extra-card li a:hover {
+    color: var(--brand-strong);
+  }
+}
+
 /* At the foot of the card, so two cards side by side show their buttons in line. */
 .extra-card__more {
   align-self: flex-start;

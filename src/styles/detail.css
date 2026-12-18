@@ -251,6 +251,96 @@
   border-top: 1px solid var(--line);
 }
 
+/* ---------- Projects ---------- */
+
+/* A row per project. Closed, it says what the project was; open, what was
+   done in it. */
+.projects {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--fast),
+    box-shadow var(--fast);
+}
+
+/* The arrow sits beside the three lines of text, whatever their height. */
+.project summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 20px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--r-md);
+}
+
+.project summary::-webkit-details-marker {
+  display: none;
+}
+
+.project summary > * {
+  grid-column: 1;
+}
+
+.project__period {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.project h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--brand);
+}
+
+.project__about {
+  max-width: 62ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: var(--ink-2);
+}
+
+.project summary > .project__chevron {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  color: var(--ink-3);
+  transition: transform var(--fast);
+}
+
+.project[open] .project__chevron {
+  transform: rotate(180deg);
+}
+
+.prose .project > ul {
+  margin: 0 20px;
+  padding: 16px 0 8px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.prose .project li {
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project:has(summary:hover) {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-2);
+  }
+}
+
 /* ---------- Pictures ---------- */
 
 /* One row of equal height: a picture twice as wide for its height takes twice

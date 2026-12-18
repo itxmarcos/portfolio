@@ -1,27 +1,16 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import Bookmarks from '../components/Bookmarks'
+import BulletList from '../components/BulletList'
 import Diagram from '../components/Diagram'
 import Pictures from '../components/Pictures'
+import Projects from '../components/Projects'
 import { Tag } from '../components/ToolMark'
-import { experiences, profile, type BulletNode } from '../data/profile'
+import { experiences, profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { usePage } from '../hooks/usePage'
 import { rolePath } from '../routes'
 import NotFound from './NotFound'
-
-function BulletList({ nodes }: { nodes: BulletNode[] }) {
-  return (
-    <ul>
-      {nodes.map((node) => (
-        <li key={node.text}>
-          {node.text}
-          {node.children && <BulletList nodes={node.children} />}
-        </li>
-      ))}
-    </ul>
-  )
-}
 
 export default function ExperienceDetail() {
   const { slug } = useParams()
@@ -99,6 +88,7 @@ export default function ExperienceDetail() {
               <h2>{section.heading}</h2>
               <p>{section.intro}</p>
               {section.bullets && <BulletList nodes={section.bullets} />}
+              {section.projects && <Projects items={section.projects} />}
               {visuals?.sections?.[section.id] && (
                 <Diagram id={visuals.sections[section.id]} className="plate--inline" />
               )}

@@ -36,6 +36,8 @@ The system diagrams are data in [`src/data/diagrams.ts`](src/data/diagrams.ts), 
 
 A section of a role can show `pictures` (files in `public/assets/figures/`, each in two widths: one for the page and one that opens on its own) and `bookmarks` (pages elsewhere on the subject). Both are fields in `profile.ts`. Before adding a picture, save it as WebP without metadata, since a photo can carry the place it was taken: `cwebp -q 80 -metadata none -resize 820 0 photo.png -o photo-820.webp`.
 
+A section can also list `projects`: each one is a row that opens to show the work done in it. A line of a card under "Education and More" can link to a page, such as a course's.
+
 A card under "Education and More" can carry a button to one of those sections: its `more` field names the role's slug and the section's id.
 
 ## Icons

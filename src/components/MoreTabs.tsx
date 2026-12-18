@@ -100,9 +100,20 @@ export default function MoreTabs() {
             <h4>{card.title}</h4>
             {card.meta && <p className="extra-card__meta">{card.meta}</p>}
             <ul>
-              {card.lines.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
+              {card.lines.map((line) =>
+                typeof line === 'string' ? (
+                  <li key={line}>{line}</li>
+                ) : (
+                  <li key={line.href}>
+                    {line.lead}
+                    <a href={line.href} target="_blank" rel="noopener noreferrer">
+                      {line.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    .
+                  </li>
+                ),
+              )}
             </ul>
             {card.more && (
               <Link

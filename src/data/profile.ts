@@ -42,11 +42,21 @@ export interface Picture {
   caption: string
 }
 
+/** One project within a role: what it was, when, and the work done in it. */
+export interface Project {
+  name: string
+  period: string
+  /** The project in one sentence, read before the row is opened. */
+  about: string
+  bullets: BulletNode[]
+}
+
 export interface DetailSection {
   id: string
   heading: string
   intro: string
   bullets?: BulletNode[]
+  projects?: Project[]
   pictures?: Picture[]
   bookmarks?: Bookmark[]
 }
@@ -96,10 +106,16 @@ export interface Experience {
   sections: DetailSection[]
 }
 
+/**
+ * A line of a card. One that names something with a page of its own (a
+ * course) links to it: "lead" is said before the link, "label" is the link.
+ */
+export type ExtraLine = string | { lead: string; label: string; href: string }
+
 export interface ExtraCard {
   title: string
   meta?: string
-  lines: string[]
+  lines: ExtraLine[]
   /** A button to the section of a role's page that tells the rest: its slug and the section's id. */
   more?: { label: string; slug: string; section: string }
 }
@@ -334,9 +350,228 @@ export const experiences: Experience[] = [
         intro: 'NLP, computer vision, web scraping, DevOps, architecture and data visualisation.',
       },
       {
+        // From the record of activities ITA signed on 15 March 2024. Projects
+        // it gives as still running on that date say "From" and no end.
+        id: 'projects',
+        heading: 'Projects',
+        intro:
+          "The work I did in each project, as set out in the record of activities that ITA's technology coordinator reviewed and signed on 15 March 2024. The most recent come first.",
+        projects: [
+          {
+            name: 'Cillero de Motta',
+            period: 'From January 2024',
+            about: 'Measuring, with metrics, the effort of translating a thousand words.',
+            bullets: [
+              {
+                text: 'Researched, designed and developed a pipeline for SDLXLIFF translation files, the proprietary format of Trados Studio: a plugin converts them to standard XLIFF and an XML parser extracts the attributes and metadata of interest.',
+              },
+              {
+                text: 'Built an interactive web application in Streamlit that runs the pipeline and shows the metrics on a dashboard, hiding the low-level logic.',
+              },
+            ],
+          },
+          {
+            name: 'SISTEMIZA',
+            period: 'From January 2024',
+            about: 'A conversational chatbot about products for fluid systems.',
+            bullets: [
+              { text: 'Moved from Rasa 2.8 to Rasa 3.6.' },
+              {
+                text: 'Designed, implemented and analysed stress tests with Locust: they simulate a large number of users talking to the system at once and measure its response times.',
+              },
+              { text: 'Improved the model with the state of the art of the Rasa framework.' },
+            ],
+          },
+          {
+            name: 'The Mod',
+            period: 'October 2023 – February 2024',
+            about: 'An INNOTURISMO project, inherited from Rita (Social Media).',
+            bullets: [
+              {
+                text: "Adapted Rita's back end and front end to the project's requirements, the Twitter crawler above all, and supported the back end: Celery, the Solr schema and the microservice architecture.",
+              },
+              { text: 'Built a crawler for the Minube platform by web scraping with Beautiful Soup and Selenium.' },
+            ],
+          },
+          {
+            name: 'ZeroWaste',
+            period: 'From July 2023',
+            about: 'A European project to categorise and segment food and labels on packaging trays.',
+            bullets: [
+              {
+                text: 'Built an OCR with EasyOCR to detect the elements on labels of packaged salmon, with computer vision and NLP to correct and improve the results.',
+              },
+              {
+                text: "Designed, implemented and orchestrated Docker containers with Docker Compose to deploy the system's components.",
+              },
+              { text: "Developed microservices with FastAPI for the system's functions." },
+              { text: "Built an interactive web application in Streamlit as a demo of the system's functions." },
+              { text: 'Wrote deliverables together with different SILLs.' },
+            ],
+          },
+          {
+            name: 'YouLive',
+            period: 'June 2023 – October 2023',
+            about: 'An INNOIDEA project, inherited from Social Media, to analyse and profile users of social networks.',
+            bullets: [
+              { text: 'Researched whether LinkedIn could be added to Social Media.' },
+              {
+                text: 'Took part in refactoring and extending the parent project, Social Media: it extracts tweets through the Twitter API, stores them in a Solr database and draws more data from them with NLP, on a microservice architecture with Flask and Celery.',
+              },
+              {
+                text: "Designed and developed the microservices the client required in the tender, which query the database through Social Media's architecture.",
+              },
+            ],
+          },
+          {
+            name: 'PAINTEC',
+            period: 'February 2023 – February 2024',
+            about:
+              'Preventing locust plagues in the Horn of Africa: an algorithm that detects vegetation in overhead drone images taken with a blue filter, so that it can be sprayed before the locusts breed.',
+            bullets: [
+              {
+                text: 'Researched the state of the art in vegetation detection for overhead drone images with a blue filter, and assessed how feasible each proposal was.',
+              },
+              {
+                text: "Debugged the client's existing algorithm to find where it could improve. Refactored and improved the image-processing pipeline with OpenCV and SINDVI.",
+              },
+              {
+                text: 'Wrote a Jupyter Notebook that labels vegetation automatically as segmented polygons with DINO and SAM, to train a U-Net afterwards.',
+              },
+              {
+                text: 'Trained a U-Net model on those automatic labels, refining the bounding boxes by hand.',
+              },
+              { text: 'Ran stress tests on a Raspberry Pi 4 under simulated real conditions.' },
+            ],
+          },
+          {
+            name: 'Mesa Sensorial',
+            period: 'October 2022 – March 2023',
+            about:
+              'With the Centro de Innovación Gastronómica de Aragón and the Asociación Cultural de Hotelería y Turismo de Huesca.',
+            bullets: [
+              {
+                text: 'Customised the pipeline of Deepface, the framework that detects facial attributes such as emotion, sex and age. Customised MediaPipe FaceMesh to detect and track the key points of a face in real time, extracting 2D and 3D coordinates and the rotation angles of the face.',
+              },
+              { text: 'Built an interactive web application with data visualisations in Streamlit.' },
+              { text: 'Took part in meetings with the client.' },
+            ],
+          },
+          {
+            name: 'Policy Cloud',
+            period: 'March 2022 – March 2023',
+            about: 'A European project. Work package 6: monitoring wine prices in the region of Aragon.',
+            bullets: [
+              {
+                text: 'Used an ontology to represent, formally and with structure, the concepts, categories and relations in the domain of Aragonese wines with a designation of origin.',
+              },
+              { text: 'Extracted specific information from web pages and APIs by web scraping.' },
+              { text: 'Applied NLP techniques to process that information.' },
+              { text: 'Stored the processed information in time-series databases.' },
+              { text: 'Wrote unit tests with Pytest.' },
+              { text: 'Wrote technical documentation.' },
+              { text: "Integrated the work with the project's other partners." },
+            ],
+          },
+          {
+            name: 'Bus chatbot for CTAZ',
+            period: 'December 2021 – September 2022',
+            about: 'A chatbot about buses for CTAZ.',
+            bullets: [
+              {
+                text: 'Postgres relational database: designed the entity-relationship model, administered the tables and integrated it with the application through Python connectors such as PostgREST.',
+              },
+              {
+                text: "Designed, implemented and orchestrated the Docker container architecture with Docker Compose to deploy the system's components.",
+              },
+              { text: "Developed microservices with Flask for the system's functions." },
+              { text: 'Built NLP models and Python actions with the Rasa framework for the chatbot module.' },
+              { text: 'Wrote unit, functional and integration tests, among others, with Pytest.' },
+            ],
+          },
+          {
+            name: 'Open Data chatbot',
+            period: 'October 2021 – December 2021',
+            about: 'An update of the Open Data chatbot project for the Government of Aragon.',
+            bullets: [
+              {
+                text: 'Helped to maintain the code with unit, functional and integration tests, using the unittest library.',
+              },
+              { text: "Helped to fix bugs in the chatbot's code." },
+              {
+                text: 'Helped to extend what the virtual assistant can do with the forms of Rasa, the open-source framework.',
+              },
+              { text: 'Helped to develop Rasa actions.' },
+            ],
+          },
+          {
+            name: 'Tutoring a final degree project',
+            period: 'October 2021 – March 2022',
+            about:
+              "Support for the student who continued my own bachelor's thesis project, done with ITAINNOVA. I passed on what I knew about it and helped with the following.",
+            bullets: [
+              {
+                text: 'Development methodologies for AI projects, in theory and in practice: agile methods, Scrum above all, and an introduction to CRISP-DM.',
+              },
+              { text: 'Coding questions about the project, in Python.' },
+              {
+                text: 'Rasa, the open-source framework for virtual assistants, with broad topics such as NLP at a high level and DevOps to dockerise Python applications.',
+              },
+              {
+                text: 'Graph databases with Neo4j: the Cypher language to create graphs and its Python connector to integrate them with the rest of an application. How to draw value from this kind of non-relational database by exploiting its relations with machine learning or simple rules.',
+              },
+              { text: 'Streamlit, to build interactive dashboards as web applications for data visualisation.' },
+              { text: 'Reading papers to choose and customise an emotion-processing model.' },
+              { text: 'Web services, and APIs with minimal functionality.' },
+              { text: 'Measuring the performance of ML models with different methods and metrics.' },
+              { text: 'Handling data in real time: capture, processing and output.' },
+            ],
+          },
+          {
+            name: 'Other activities',
+            period: 'February 2022 – March 2023',
+            about: 'Research into Django, and science outreach for schoolchildren.',
+            bullets: [
+              {
+                text: 'February 2022: researched the Django framework to create models with APIs from database structures that already exist, the reverse of the usual way.',
+              },
+              {
+                text: 'October 2022 – March 2023: took part in the Industrial Ville project, with science and technology outreach activities that raise the awareness of schoolchildren and their motivation to study STEAM degrees.',
+              },
+            ],
+          },
+        ],
+      },
+      {
         id: 'masters-thesis',
         heading: "Master's thesis",
         intro: 'February 2023 – July 2023. CARS research and publication of two papers.',
+        bullets: [
+          {
+            text: 'Imascono project, December 2022 – July 2023: evolving a synthetic data generator for CARS and building context-aware recommender systems.',
+            children: [
+              { text: 'Training in recommender systems and in the Surprise library.' },
+              { text: 'Research into the state of the art in context-aware recommender systems.' },
+              {
+                text: 'Extended AUTO-DataGenCARS: automatic generation, analysis, preprocessing, evaluation and visualisation of datasets for traditional and context-aware recommender systems. Built those modules into an interactive web application with data visualisations in Streamlit.',
+                children: [
+                  {
+                    text: 'The usual software engineering flow of analysis, design and development: system requirements, then the design and development of the system.',
+                  },
+                  {
+                    text: 'Extended recommender-system and ML libraries, and others such as pandas to apply data mining techniques.',
+                  },
+                ],
+              },
+              {
+                text: "Built a custom SIDE-LARS recommendation algorithm for the client's use case in virtual reality.",
+              },
+              { text: 'Evaluated the results with different experiments and drew conclusions.' },
+              { text: 'Published the two papers below.' },
+              { text: 'Applied a custom software development methodology between CRISP-DM, Scrum and Kanban.' },
+            ],
+          },
+        ],
         pictures: [
           {
             file: 'thesis',
@@ -372,6 +607,15 @@ export const experiences: Experience[] = [
         heading: "Bachelor's thesis",
         intro:
           'April 2021 – July 2021. Computer vision, NLP and chatbot, knowledge graphs and data representation.',
+        bullets: [
+          {
+            text: 'A model that detects, processes and responds to emotions, using the Deepface framework together with ALMA. With a webcam it can interpret emotions, who it has seen and how all of it affects its temperament.',
+          },
+          { text: 'Integration with Pilar, a Unity project.' },
+          { text: 'Knowledge graphs in Neo4j to store the emotions.' },
+          { text: "A Streamlit dashboard to see Pilar's emotions in real time or from a video." },
+          { text: 'A Rasa chatbot to talk to Pilar, integrated into Telegram and into the Streamlit dashboard.' },
+        ],
         pictures: [
           {
             file: 'poster',
@@ -462,7 +706,18 @@ export const extras: ExtraGroup[] = [
     cards: [
       {
         title: 'Certifications & Courses',
-        lines: ['Coursera: Containerized Applications on AWS.', 'DataCamp: Big Data Fundamentals with PySpark.'],
+        lines: [
+          {
+            lead: 'Coursera: ',
+            label: 'Containerized Applications on AWS',
+            href: 'https://www.coursera.org/learn/containerized-applications-on-aws',
+          },
+          {
+            lead: 'DataCamp: ',
+            label: 'Big Data Fundamentals with PySpark',
+            href: 'https://www.datacamp.com/courses/big-data-fundamentals-with-pyspark',
+          },
+        ],
       },
       {
         title: 'Languages',

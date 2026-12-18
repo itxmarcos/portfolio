@@ -25,14 +25,6 @@
   color: var(--ink-2);
 }
 
-.intro__cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 32px;
-}
-
 /* ---------- Skills and background ---------- */
 
 .background {
@@ -134,10 +126,5 @@
 
   .intro__lead {
     font-size: 1.05rem;
-  }
-
-  /* Side by side while both fit, one above the other when they do not. */
-  .intro__cta .btn {
-    flex: 1 1 152px;
   }
 }
